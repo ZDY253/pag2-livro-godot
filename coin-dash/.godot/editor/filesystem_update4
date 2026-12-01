@@ -1,3 +1,9 @@
-res://main.tscn
-res://main.gd
 res://player.tscn
+res://main.gd
+res://Hud.tscn
+res://hud.gd
+res://main.tscn
+res://coin.gd
+res://powerUP.tscn
+res://power_up.gd
+res://player.gd

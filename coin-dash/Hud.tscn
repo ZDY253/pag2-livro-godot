@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dwlvtnmhwaabj"]
+
+[ext_resource type="FontFile" uid="uid://c751au7dd6ipw" path="res://assets/Kenney Bold.ttf" id="1_d4yu0"]
+[ext_resource type="Script" uid="uid://dd56k643grewc" path="res://hud.gd" id="1_n10im"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_86ap7"]
+font = ExtResource("1_d4yu0")
+font_size = 48
+shadow_size = 25
+shadow_color = Color(0.8971551, 0.5529252, 0.3393276, 1)
+
+[node name="hud" type="CanvasLayer" unique_id=1544782207]
+script = ExtResource("1_n10im")
+
+[node name="Menssage" type="Label" parent="." unique_id=291043803]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Coin dash"
+label_settings = SubResource("LabelSettings_86ap7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=432004003]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="score" type="Label" parent="MarginContainer" unique_id=1937684153]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "0"
+label_settings = SubResource("LabelSettings_86ap7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="timer" type="Label" parent="MarginContainer" unique_id=54058258]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "0"
+label_settings = SubResource("LabelSettings_86ap7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1395228477]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartButton" type="Button" parent="." unique_id=327149845]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -32.0
+offset_right = 44.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_d4yu0")
+text = "Start"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="StartButton" to="." method="_on_button_pressed"]
