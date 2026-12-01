@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dksg7xg2uxxyp"]
+
+[ext_resource type="PackedScene" uid="uid://170wt2mk8hfi" path="res://player.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node2D" unique_id=311139952]
+
+[node name="GameTimer" type="Timer" parent="." unique_id=1263333439]
+
+[node name="Player" parent="." unique_id=112446246 instance=ExtResource("1_ig7tw")]
+visible = false
+position = Vector2(0, 3)

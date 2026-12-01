@@ -1,2 +1,5 @@
+TextureRect
+Timer
+CollisionShape2D
 AnimatedSprite2D
 Area2D
