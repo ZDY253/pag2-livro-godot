@@ -1,11 +1,29 @@
 [gd_scene format=3 uid="uid://dksg7xg2uxxyp"]
 
+[ext_resource type="Script" uid="uid://bgn8mbejjsu6l" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://170wt2mk8hfi" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dtuhw2fdrctvk" path="res://coin.tscn" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://cqxinuahecya8" path="res://assets/grass.png" id="4_7mycd"]
 
-[node name="Main" type="Node2D" unique_id=311139952]
+[node name="Main" type="Node" unique_id=1691311611]
+script = ExtResource("1_1bvp3")
+coin_scene = ExtResource("2_lquwl")
 
-[node name="GameTimer" type="Timer" parent="." unique_id=1263333439]
+[node name="Background" type="TextureRect" parent="." unique_id=1312237595]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_7mycd")
+stretch_mode = 1
+
+[node name="GameTimer" type="Timer" parent="." unique_id=585516810]
+
+[node name="Coin" parent="." unique_id=520301807 instance=ExtResource("2_lquwl")]
+position = Vector2(297, 92)
 
 [node name="Player" parent="." unique_id=112446246 instance=ExtResource("1_ig7tw")]
-visible = false
-position = Vector2(0, 3)
+light_mask = 3
+visibility_layer = 3
+position = Vector2(110, 194)
