@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bgn8mbejjsu6l" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://170wt2mk8hfi" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b43msd40xs1io" path="res://powerUP.tscn" id="2_4c57u"]
 [ext_resource type="PackedScene" uid="uid://dtuhw2fdrctvk" path="res://coin.tscn" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://cqxinuahecya8" path="res://assets/grass.png" id="4_7mycd"]
 [ext_resource type="PackedScene" uid="uid://dwlvtnmhwaabj" path="res://Hud.tscn" id="5_lquwl"]
@@ -12,6 +13,7 @@
 
 [node name="Main" type="Node" unique_id=1691311611]
 script = ExtResource("1_1bvp3")
+powerup_scene = ExtResource("2_4c57u")
 coin_scene = ExtResource("2_lquwl")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1312237595]
@@ -24,6 +26,8 @@ texture = ExtResource("4_7mycd")
 stretch_mode = 1
 
 [node name="GameTimer" type="Timer" parent="." unique_id=585516810]
+
+[node name="powerup" parent="." unique_id=2123511918 instance=ExtResource("2_4c57u")]
 
 [node name="Coin" parent="." unique_id=520301807 instance=ExtResource("2_lquwl")]
 position = Vector2(297, 92)
@@ -44,7 +48,7 @@ stream = ExtResource("7_kek77")
 [node name="EndSound" type="AudioStreamPlayer2D" parent="." unique_id=1346502720]
 stream = ExtResource("8_4c57u")
 
-[node name="powerUpTimer" type="Timer" parent="." unique_id=176287617]
+[node name="powerupTimer" type="Timer" parent="." unique_id=176287617]
 one_shot = true
 
 [node name="powerupSound" type="AudioStreamPlayer2D" parent="." unique_id=1739860451]
@@ -54,4 +58,4 @@ stream = ExtResource("9_kek77")
 [connection signal="hurt" from="Player" to="." method="_on_player_hurt"]
 [connection signal="pickup" from="Player" to="." method="_on_player_pickup"]
 [connection signal="start_game" from="hud" to="." method="_on_hud_start_game"]
-[connection signal="timeout" from="powerUpTimer" to="." method="_on_power_up_timer_timeout"]
+[connection signal="timeout" from="powerupTimer" to="." method="_on_power_up_timer_timeout"]

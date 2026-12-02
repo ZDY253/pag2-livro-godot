@@ -65,5 +65,5 @@ scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_6qpsl")
 animation = &"coin"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679730773]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679730773 groups=["coins"]]
 shape = SubResource("CircleShape2D_6qpsl")

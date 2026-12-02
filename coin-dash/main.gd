@@ -15,6 +15,9 @@ func _ready() -> void:
 	screensize = get_viewport() . get_visible_rect() . size
 	$Player.screensize = screensize
 	$Player.hide()
+	
+	if not $powerupTimer.timeout.is_connected(_on_power_up_timer_timeout):
+		$powerupTimer.timeout.connect(_on_power_up_timer_timeout)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,7 +26,8 @@ func _process(delta: float) -> void:
 		level += 1
 		time_left += 5
 		spawn_coins()
-
+	$powerupTimer.wait_time = randf_range(5, 10)
+	$powerupTimer.start()
 
 func new_game():
 	playing = true
@@ -36,6 +40,9 @@ func new_game():
 	spawn_coins()
 	$hud.update_score(score)
 	$hud.update_timer(time_left)
+	$powerupTimer.stop()
+	$powerupTimer.wait_time = 3.0
+	$powerupTimer.start()
 	
 func spawn_coins():
 	$LevelSound.play()
@@ -84,12 +91,30 @@ func game_over():
 
 func _on_hud_start_game() -> void:
 	new_game()
+	$powerupTimer.wait_time = randf_range(5, 10)
+	$powerupTimer.start()
 
 
 func _on_power_up_timer_timeout() -> void:
+	print("TIMER FUNCIONOU!")
+
+	if not playing:
+		return
+
+	if powerup_scene == null:
+		print("ERRO: Cena Powerup vazia!")
+		return
+
 	var p = powerup_scene.instantiate()
 	add_child(p)
+
 	p.screensize = screensize
-	p.position = Vector2(randi_range(0, screensize.x),
-		randi_range(0, screensize.y))
-		
+	p.position = Vector2(
+		randf_range(40, screensize.x - 40),
+		randf_range(40, screensize.y - 40)
+	)
+
+	print("POWERUP CRIADO!")
+
+	$powerupTimer.wait_time = randf_range(5, 10)
+	$powerupTimer.start()
